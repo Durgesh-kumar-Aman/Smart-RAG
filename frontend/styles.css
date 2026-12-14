@@ -1,0 +1,240 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --panel-alt: #1f2937;
+  --accent: #8b5cf6;
+  --accent-strong: #7c3aed;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --success: #34d399;
+  --danger: #f87171;
+  --border: rgba(148, 163, 184, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #020817, #111827 40%, #0f172a);
+  color: var(--text);
+}
+
+.page-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 40px;
+}
+
+.topbar {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 3vw, 3.2rem);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.panel {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+}
+
+h2,
+h3 {
+  margin-top: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+input[type="file"],
+textarea,
+button {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+input[type="file"] {
+  width: 100%;
+  background: var(--panel-alt);
+  color: var(--text);
+  padding: 14px;
+}
+
+textarea {
+  width: 100%;
+  background: #0b1220;
+  color: var(--text);
+  border-color: var(--border);
+  padding: 14px 16px;
+  resize: vertical;
+  min-height: 120px;
+}
+
+button {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.status {
+  min-height: 20px;
+  margin-top: 12px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.status.success {
+  color: var(--success);
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.answer-box {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 120px;
+  padding: 16px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.answer-box.empty {
+  color: var(--muted);
+}
+
+.source-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.source-list li {
+  background: rgba(31, 41, 55, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--text);
+}
+
+.meta {
+  margin-top: 18px;
+}
+
+@media (max-width: 700px) {
+  .page-shell {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+/* Chat conversation area */
+.chat-messages {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 300px;
+  max-height: 550px;
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Individual messages */
+.chat-message {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.chat-message strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.chat-message p {
+  margin: 0;
+}
+
+/* User message */
+.user-message {
+  align-self: flex-end;
+  background: #1d4ed8;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+/* AI message */
+.assistant-message {
+  align-self: flex-start;
+  background: rgba(31, 41, 55, 0.95);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+
+/* Empty chat message */
+.chat-empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 35px 10px;
+}
+
+/* Markdown formatting inside AI messages */
+.assistant-message ul,
+.assistant-message ol {
+  padding-left: 24px;
+}
+
+.assistant-message pre {
+  overflow-x: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.assistant-message code {
+  overflow-wrap: anywhere;
+}

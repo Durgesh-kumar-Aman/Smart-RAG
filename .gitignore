@@ -1,0 +1,35 @@
+
+# Python virtual environments
+.venv/
+.venv_python314_backup/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Uploaded documents
+backend/uploaded_documents/
+
+# Generated data
+data/vectorstore/
+
+# Test cache and logs
+.pytest_cache/
+.mypy_cache/
+.coverage
+*.log
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

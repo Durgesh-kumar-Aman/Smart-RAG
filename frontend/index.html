@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart RAG</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI assistant</p>
+          <h1>Smart RAG</h1>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel uploader">
+          <h2>Upload documents</h2>
+          <p>Use text, markdown, or PDF files as the knowledge base.</p>
+          <form id="uploadForm" class="stack">
+            <input type="file" id="fileInput" multiple accept=".txt,.md,.pdf" />
+            <button type="submit">Upload files</button>
+          </form>
+          <div id="uploadStatus" class="status"></div>
+        </section>
+
+        <section class="panel query-panel">
+          <h2>Ask a question</h2>
+          <form id="askForm" class="stack">
+            <textarea id="questionInput" rows="5" placeholder="Ask about the uploaded documents..."></textarea>
+            <button type="submit">Search</button>
+          </form>
+          <div id="queryStatus" class="status"></div>
+        </section>
+      </main>
+
+      <section class="panel results-panel">
+        <h2>Conversation</h2>
+<div id="chatMessages" class="chat-messages">
+  <div class="chat-empty">Start a conversation with Smart RAG.</div>
+</div>
+
+        <div class="meta">
+          <h3>Relevant sources</h3>
+          <ul id="sourceList" class="source-list"></ul>
+        </div>
+      </section>
+      
+      <section class="panel documents-panel">
+        <div class="documents-header">
+          <div>
+            <h2>Indexed Documents</h2>
+            <p id="documentsCount">Loading documents...</p>
+          </div>
+          <button type="button" id="refreshDocumentsBtn">
+            Refresh list
+          </button>
+         
+<button type="button" id="clearChatBtn" class="danger-button">
+  Clear Chat
+</button>
+
+<button type="button" id="clearDocumentsBtn" class="danger-button">
+  Clear Knowledge Base
+</button>
+        </div>
+
+        <ul id="documentsList" class="source-list"></ul>
+        <div id="documentsStatus" class="status"></div>
+      </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script src="app.js"></script>
+  </body>
+</html>

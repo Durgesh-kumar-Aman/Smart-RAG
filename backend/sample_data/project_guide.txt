@@ -1,0 +1,9 @@
+Smart RAG is a system that combines document retrieval with generation.
+
+The workflow starts by splitting documents into manageable chunks, indexing them for similarity search, and then retrieving the most relevant passages for a user question.
+
+This approach improves answer quality by grounding the response in the provided source material rather than relying only on model memory.
+
+A practical Smart RAG pipeline includes document ingestion, chunking, embedding, vector search, and answer synthesis.
+
+It is useful for knowledge bases, internal documentation, support tickets, and research assistants.
